@@ -23,3 +23,5 @@ docker run --rm --env-file .env -p 3002:3001 campus-api
 ```bash
 npm test
 ```
+
+Hosted on free plans: the first load can take up to a minute.

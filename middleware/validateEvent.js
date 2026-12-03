@@ -1,7 +1,7 @@
 const CATEGORIES = ['Tech', 'Cultural', 'Sports'];
 
-export default function validateEvent(req, res, next) {
-  const { title, club, category, date, seats } = req.body || {};
+export function getEventValidationErrors(body) {
+  const { title, club, category, date, seats } = body || {};
   const errors = [];
 
   if (typeof title !== 'string' || !title.trim()) {
@@ -20,6 +20,11 @@ export default function validateEvent(req, res, next) {
     errors.push('seats must be a whole number greater than 0');
   }
 
+  return errors;
+}
+
+export default function validateEvent(req, res, next) {
+  const errors = getEventValidationErrors(req.body);
   if (errors.length > 0) {
     return res.status(400).json({ error: errors.join('. ') });
   }
