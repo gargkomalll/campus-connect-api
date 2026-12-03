@@ -24,4 +24,9 @@ docker run --rm --env-file .env -p 3002:3001 campus-api
 npm test
 ```
 
-Hosted on free plans: the first load can take up to a minute.
+## Deployment
+
+- **Live API:** https://campus-connect-api-88vj.onrender.com
+- **Health Check:** https://campus-connect-api-88vj.onrender.com/health
+
+**Note:** Hosted on Render's free tier; the first request after inactivity can take up to 60 seconds to spin up.
